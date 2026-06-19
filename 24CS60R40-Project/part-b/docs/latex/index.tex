@@ -1,0 +1,27 @@
+\hypertarget{index_intro_sec}{}\doxysection{Introduction}\label{index_intro_sec}
+This client application provides a terminal interface for communicating with a Redis-\/like server. Features include\+:
+\begin{DoxyItemize}
+\item Colored terminal output
+\item Command history using readline
+\item Graceful shutdown handling
+\item Network communication via Boost.\+Asio
+\end{DoxyItemize}\hypertarget{index_usage_sec}{}\doxysection{Usage}\label{index_usage_sec}
+redis-\/benchmark -\/h 127.\+0.\+0.\+1 -\/p 8080 for benchmarking ~\newline
+Server only supprt redis server based inputs ~\newline
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./client}
+\DoxyCodeLine{> SET key value}
+\DoxyCodeLine{> GET key}
+\DoxyCodeLine{> DEL key}
+\DoxyCodeLine{> exit}
+
+\end{DoxyCode}
+\hypertarget{index_features_sub}{}\doxysubsection{Key Features}\label{index_features_sub}
+
+\begin{DoxyItemize}
+\item Signal handling for Ctrl+C
+\item Response sanitization
+\item Command timing
+\item Persistent connection management 
+\end{DoxyItemize}

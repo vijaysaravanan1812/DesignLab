@@ -1,0 +1,73 @@
+\hypertarget{classTTLCache}{}\doxysection{TTLCache$<$ K, V $>$ Class Template Reference}
+\label{classTTLCache}\index{TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}}
+
+
+Description\+: Implements a Time-\/\+To-\/\+Live (TTL) cache. Each item has an expiration time, after which it is invalidated.~\newline
+ Key Features\+:~\newline
+ Uses a Cache\+Entry structure to store value and expiration time.~\newline
+ Automatically removes expired entries during access.~\newline
+ Supports operations like get, put, and remove.~\newline
+.  
+
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classTTLCache_ab9054737c1cc96d766b58dd5b860f27e}{TTLCache}} (std\+::chrono\+::seconds ttl)
+\item 
+bool \mbox{\hyperlink{classTTLCache_a6fbb65aac34e3fb90467b8f9c2bb4af3}{get}} (const K \&key, V \&value)
+\item 
+void \mbox{\hyperlink{classTTLCache_a199d8044de8725c3ccb43145c4a32bdb}{put}} (const K \&key, const V \&value)
+\item 
+void \mbox{\hyperlink{classTTLCache_a886611bea5c666f181064cc73c6367d5}{remove}} (const K \&key)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename K, typename V$>$\newline
+class TTLCache$<$ K, V $>$}
+
+Description\+: Implements a Time-\/\+To-\/\+Live (TTL) cache. Each item has an expiration time, after which it is invalidated.~\newline
+ Key Features\+:~\newline
+ Uses a Cache\+Entry structure to store value and expiration time.~\newline
+ Automatically removes expired entries during access.~\newline
+ Supports operations like get, put, and remove.~\newline
+. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classTTLCache_ab9054737c1cc96d766b58dd5b860f27e}\label{classTTLCache_ab9054737c1cc96d766b58dd5b860f27e}} 
+\index{TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}!TTLCache@{TTLCache}}
+\index{TTLCache@{TTLCache}!TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{TTLCache()}{TTLCache()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+\mbox{\hyperlink{classTTLCache}{TTLCache}}$<$ K, V $>$\+::\mbox{\hyperlink{classTTLCache}{TTLCache}} (\begin{DoxyParamCaption}\item[{std\+::chrono\+::seconds}]{ttl }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classTTLCache_a6fbb65aac34e3fb90467b8f9c2bb4af3}\label{classTTLCache_a6fbb65aac34e3fb90467b8f9c2bb4af3}} 
+\index{TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}!get@{get}}
+\index{get@{get}!TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+bool \mbox{\hyperlink{classTTLCache}{TTLCache}}$<$ K, V $>$\+::get (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classTTLCache_a199d8044de8725c3ccb43145c4a32bdb}\label{classTTLCache_a199d8044de8725c3ccb43145c4a32bdb}} 
+\index{TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}!put@{put}}
+\index{put@{put}!TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{put()}{put()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classTTLCache}{TTLCache}}$<$ K, V $>$\+::put (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{const V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classTTLCache_a886611bea5c666f181064cc73c6367d5}\label{classTTLCache_a886611bea5c666f181064cc73c6367d5}} 
+\index{TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}!remove@{remove}}
+\index{remove@{remove}!TTLCache$<$ K, V $>$@{TTLCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classTTLCache}{TTLCache}}$<$ K, V $>$\+::remove (\begin{DoxyParamCaption}\item[{const K \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/a/src/\+Storage/\mbox{\hyperlink{storage__engine_8cpp}{storage\+\_\+engine.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,21 @@
+PING_INLINE: 0.00PING_INLINE: 28270.92PING_INLINE: 32362.46 requests per second
+PING_BULK: 60975.61 requests per second
+SET: 75000.00SET: 73529.41 requests per second
+GET: 76923.08 requests per second
+INCR: 71818.18INCR: 76923.08 requests per second
+LPUSH: 73198.48LPUSH: 73529.41 requests per second
+RPUSH: 70921.98 requests per second
+LPOP: 69621.36LPOP: 69444.45 requests per second
+RPOP: 63694.27 requests per second
+SADD: 64692.30SADD: 65789.48 requests per second
+HSET: 73529.41 requests per second
+SPOP: 71153.84SPOP: 71428.57 requests per second
+ZADD: 76593.49ZADD: 76923.08 requests per second
+ZPOPMIN: 74074.07 requests per second
+LPUSH (needed to benchmark LRANGE): 73327.10LPUSH (needed to benchmark LRANGE): 74626.87 requests per second
+LRANGE_100 (first 100 elements): 49751.24 requests per second
+LRANGE_300 (first 300 elements): 22600.00LRANGE_300 (first 300 elements): 14896.30LRANGE_300 (first 300 elements): 12621.15LRANGE_300 (first 300 elements): 12211.69LRANGE_300 (first 300 elements): 12106.54 requests per second
+LRANGE_500 (first 450 elements): 8160.62LRANGE_500 (first 450 elements): 7909.71LRANGE_500 (first 450 elements): 7431.46LRANGE_500 (first 450 elements): 7020.15LRANGE_500 (first 450 elements): 7139.15LRANGE_500 (first 450 elements): 7082.15 requests per second
+LRANGE_600 (first 600 elements): 6866.67LRANGE_600 (first 600 elements): 6221.43LRANGE_600 (first 600 elements): 6330.19LRANGE_600 (first 600 elements): 6401.28LRANGE_600 (first 600 elements): 6435.92LRANGE_600 (first 600 elements): 6497.66LRANGE_600 (first 600 elements): 6370.59LRANGE_600 (first 600 elements): 6373.49 requests per second
+MSET (10 keys): 33576.19MSET (10 keys): 33557.05 requests per second
+

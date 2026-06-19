@@ -1,0 +1,22 @@
+\begin{theindex}
+
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/b/client.cpp}, 
+		\hyperpage{5}
+
+  \indexspace
+
+  \item {client.cpp}
+    \subitem {main}, \hyperpage{6}
+    \subitem {sanitizeResponse}, \hyperpage{6}
+
+  \indexspace
+
+  \item {main}
+    \subitem {client.cpp}, \hyperpage{6}
+
+  \indexspace
+
+  \item {sanitizeResponse}
+    \subitem {client.cpp}, \hyperpage{6}
+
+\end{theindex}

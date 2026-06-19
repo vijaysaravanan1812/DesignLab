@@ -1,0 +1,116 @@
+\hypertarget{btree_8h}{}\doxysection{/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/a/src/\+Storage/btree.h File Reference}
+\label{btree_8h}\index{/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/btree.h@{/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/btree.h}}
+
+
+This file contains the declaration of \mbox{\hyperlink{classBtree}{Btree}}.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+Include dependency graph for btree.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{btree_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{btree_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structKeyExtractor}{Key\+Extractor$<$ T $>$}}
+\item 
+struct \mbox{\hyperlink{structKeyExtractor_3_01std_1_1pair_3_01K_00_01V_01_4_01_4}{Key\+Extractor$<$ std\+::pair$<$ K, V $>$ $>$}}
+\item 
+class \mbox{\hyperlink{classBtree}{Btree$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em The \mbox{\hyperlink{classBtree}{Btree}} class is a generic implementation of a B-\/\+Tree data structure in C++. A B-\/\+Tree is a self-\/balancing tree that maintains sorted data and allows efficient searches, sequential access, insertions, and deletions in logarithmic time. It is widely used in databases and file systems. ~\newline
+ Key Features ~\newline
+ ~\newline
+ Template-\/\+Based Design\+:~\newline
+ The class is templated to work with any data type, enabling flexibility to store integers, strings, or custom objects. A \mbox{\hyperlink{structKeyExtractor}{Key\+Extractor}} is used to extract keys from objects (e.\+g., pairs). Node Structure\+: ~\newline
+ Each node contains\+: ~\newline
+ An array of keys (keys). ~\newline
+ An array of child pointers (C). ~\newline
+ Metadata like the number of keys (n), minimum degree (t), and whether the node is a leaf (leaf). ~\newline
+ Operations Supported\+: ~\newline
+ Insertion\+: Adds new elements while maintaining the B-\/\+Tree properties. ~\newline
+ Deletion\+: Removes elements and rebalances the tree if necessary. ~\newline
+ Search\+: Finds elements efficiently using binary search within nodes. ~\newline
+ Traversal\+: Prints all elements in sorted order. ~\newline
+ ~\newline
+ Persistence Support\+: ~\newline
+ Save and load the tree from files in binary, CSV, or JSON formats. ~\newline
+ Batch loading from files for efficient data insertion. ~\newline
+ Public Methods ~\newline
+ ~\newline
+ \mbox{\hyperlink{classBtree_a3c14e2ebcaade2172246584bceeebb58}{insert(\+T k)}}\+: ~\newline
+ Inserts a key k into the B-\/\+Tree. Handles cases where the root is full by splitting it and increasing the tree height. ~\newline
+ \mbox{\hyperlink{classBtree_a3bb3894772d0807aa1ed4802b583dac6}{remove(\+T k)}}\+: ~\newline
+ Removes a key k from the B-\/\+Tree. Handles complex cases like removing from internal nodes by replacing with a predecessor or successor. ~\newline
+ \mbox{\hyperlink{classBtree_a963eb4b1f3a3a347c8e4b665919d4f55}{search(\+T k)}}\+: ~\newline
+ Searches for a key k in the tree and returns it if found; otherwise, returns a default value. ~\newline
+ \mbox{\hyperlink{classBtree_a81a650fc849aded163ed2d707c13f4cd}{traverse()}}\+: ~\newline
+ ~\newline
+ Traverses the entire tree and prints all keys in sorted order. ~\newline
+ ~\newline
+ Persistence Methods\+: ~\newline
+ \mbox{\hyperlink{classBtree_a389a11e7765ba0a1c85ba6f8f9609bf9}{save\+To\+Binary\+File(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ad41f2cea0178ebefb650ddf371872477}{load\+From\+Binary\+File(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ace688ef37b5fe5308e334af31c7ded56}{save\+To\+CSV(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ad0eb906b43392fd1b55751b54e8e759e}{load\+From\+CSV(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_a66f708fd34093b221ea4c19b3ea88b37}{save\+To\+JSON(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ae4d51ba88a0d8735fbcc6c5932541ec4}{load\+From\+JSON(const string \&filename)}} ~\newline
+ ~\newline
+ Batch Loading\+: ~\newline
+ \mbox{\hyperlink{classBtree_a4a626d23e6747b1edb22c2148361daa6}{load\+File\+In\+Batches(const string \&filename, const int BATCH\+\_\+\+SIZE)}}\+: Efficiently loads large datasets into the B-\/\+Tree. ~\newline
+ Private Methods ~\newline
+ Node Management\+: ~\newline
+ split\+\_\+child(int i, node $\ast$\&y, node $\ast$\&x)\+: Splits a full child node. ~\newline
+ insert\+\_\+not\+\_\+full(\+T k, node $\ast$\&x)\+: Inserts into a non-\/full node. ~\newline
+ ~\newline
+ Deletion Helpers\+: ~\newline
+ remove\+From\+Leaf(int idx, node $\ast$\&root)\+: Removes a key from a leaf node. ~\newline
+ ~\newline
+ remove\+From\+Non\+Leaf(int idx, node $\ast$\&root)\+: Removes a key from an internal node. ~\newline
+ get\+Pred(int idx, node $\ast$\&root)\+: Gets the predecessor of a key. ~\newline
+ get\+Succ(int idx, node $\ast$\&root)\+: Gets the successor of a key. ~\newline
+ merge(int idx, node $\ast$\&root)\+: Merges two child nodes. ~\newline
+ Borrowing keys from siblings (borrow\+From\+Prev, borrow\+From\+Next) and filling underflow nodes (fill). ~\newline
+ Persistence Helpers\+: ~\newline
+ Functions to save/load nodes in different formats (binary, CSV, JSON). ~\newline
+ Key Data Members ~\newline
+ Root Node (node $\ast$root)\+: ~\newline
+ The starting point of the B-\/\+Tree. ~\newline
+ Minimum Degree (int t)\+: ~\newline
+ Determines the range of keys each node can hold. ~\newline
+ Key Extractor (Key\+Extractor$<$\+T$>$ key\+Extractor)\+: ~\newline
+ Used to extract keys for comparison (useful for custom data types like pairs). ~\newline
+. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T1 , typename T2 $>$ }\\ostream \& \mbox{\hyperlink{btree_8h_af435faeffe4a3d886380142b5cba3f26}{operator$<$$<$}} (ostream \&os, const pair$<$ T1, T2 $>$ \&p)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+This file contains the declaration of \mbox{\hyperlink{classBtree}{Btree}}. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{btree_8h_af435faeffe4a3d886380142b5cba3f26}\label{btree_8h_af435faeffe4a3d886380142b5cba3f26}} 
+\index{btree.h@{btree.h}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!btree.h@{btree.h}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily template$<$typename T1 , typename T2 $>$ \\
+ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{ostream \&}]{os,  }\item[{const pair$<$ T1, T2 $>$ \&}]{p }\end{DoxyParamCaption})}
+

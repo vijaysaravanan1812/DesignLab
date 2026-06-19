@@ -1,0 +1,115 @@
+\hypertarget{index_intro_sec}{}\doxysection{Introduction}\label{index_intro_sec}
+Welcome to Blink\+DB -\/ a high-\/performance storage engine combining multiple caching strategies with persistent B-\/tree storage. Designed for efficient data management with Redis-\/like interface capabilities.\hypertarget{index_features_sec}{}\doxysection{Key Features}\label{index_features_sec}
+
+\begin{DoxyItemize}
+\item {\bfseries{Multi-\/\+Level Caching System}}\+:
+\begin{DoxyItemize}
+\item L1\+: Adaptive Replacement Cache (ARC)
+\item L2\+: Least Recently Used (LRU)
+\item L3\+: Least Frequently Used (LFU)
+\item L4\+: Time-\/\+To-\/\+Live (TTL) Cache
+\item L5\+: Random Replacement Cache
+\end{DoxyItemize}
+\item {\bfseries{Persistent B-\/\+Tree Storage}} with O(log n) operations
+\item {\bfseries{Multiple Data Formats Support}}\+:
+\begin{DoxyItemize}
+\item Binary serialization/deserialization
+\item CSV import/export
+\item JSON serialization
+\end{DoxyItemize}
+\item {\bfseries{Redis Protocol-\/\+Compatible Server}} with epoll-\/based I/O
+\item {\bfseries{Workload Generation}} for performance testing
+\end{DoxyItemize}\hypertarget{index_usage_sec}{}\doxysection{Basic Usage}\label{index_usage_sec}
+Include the required headers and instantiate the storage engine\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{storage__engine_8cpp}{storage\_engine.cpp}}"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int} \mbox{\hyperlink{generate_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}() \{}
+\DoxyCodeLine{    \mbox{\hyperlink{classStorageEngine}{StorageEngine<int, std::string>}} storage(}
+\DoxyCodeLine{        10,    \textcolor{comment}{// B-\/tree degree}}
+\DoxyCodeLine{        50,    \textcolor{comment}{// L1 Cache (ARC) size}}
+\DoxyCodeLine{        100,   \textcolor{comment}{// L2 Cache (LRU) size }}
+\DoxyCodeLine{        5000,  \textcolor{comment}{// L3 Cache (LFU) size}}
+\DoxyCodeLine{        120,   \textcolor{comment}{// L4 TTL in seconds}}
+\DoxyCodeLine{        100000 \textcolor{comment}{// L5 Cache size}}
+\DoxyCodeLine{    );}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    storage.set(42, \textcolor{stringliteral}{"{}Answer"{}});}
+\DoxyCodeLine{    std::cout << \textcolor{stringliteral}{"{}Value: "{}} << storage.get(42) << std::endl;}
+\DoxyCodeLine{    \textcolor{keywordflow}{return} 0;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\hypertarget{index_modules_sec}{}\doxysection{Core Components}\label{index_modules_sec}
+\hypertarget{index_caching_sub}{}\doxysubsection{Caching Subsystem}\label{index_caching_sub}
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Class   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Eviction Policy   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Key Features    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Class   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Eviction Policy   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Key Features    }\\\cline{1-3}
+\endhead
+\mbox{\hyperlink{classARCCache}{ARCCache}}   &Adaptive Replacement   &Balances recency/frequency    \\\cline{1-3}
+\mbox{\hyperlink{classLRUCache}{LRUCache}}   &Least Recently Used   &Doubly-\/linked list + hash map    \\\cline{1-3}
+\mbox{\hyperlink{classLFUCache}{LFUCache}}   &Least Frequently Used   &Frequency map + node structure    \\\cline{1-3}
+\mbox{\hyperlink{classTTLCache}{TTLCache}}   &Time-\/\+Based Expiration   &Automatic entry invalidation    \\\cline{1-3}
+\mbox{\hyperlink{classRandomReplacementCache}{Random\+Replacement\+Cache}}   &Random Selection   &O(1) eviction operations   \\\cline{1-3}
+\end{longtabu}
+\hypertarget{index_storage_sub}{}\doxysubsection{Persistent Storage}\label{index_storage_sub}
+The {\bfseries{B-\/\+Tree Structure}} provides\+:
+\begin{DoxyItemize}
+\item Self-\/balancing properties for efficient operations
+\item Batch loading for large datasets
+\item Cross-\/platform serialization\+:
+\begin{DoxyItemize}
+\item Binary (compact format)
+\item CSV (human-\/readable)
+\item JSON (web-\/friendly)
+\end{DoxyItemize}
+\end{DoxyItemize}\hypertarget{index_server_sec}{}\doxysection{Server Interface}\label{index_server_sec}
+Redis-\/like commands via TCP/\+IP\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SET <key> <value>  \# Store key-\/value pair}
+\DoxyCodeLine{GET <key>          \# Retrieve value}
+\DoxyCodeLine{DEL <key>          \# Delete entry}
+\DoxyCodeLine{PING               \# Server healthcheck}
+\DoxyCodeLine{CONFIG GET *       \# View server settings}
+
+\end{DoxyCode}
+
+
+Start server with\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./server -\/-\/port 8080 -\/-\/max-\/connections 10000}
+
+\end{DoxyCode}
+\hypertarget{index_persistence_sec}{}\doxysection{Data Persistence}\label{index_persistence_sec}
+Supported formats with automatic backups\+:
+\begin{DoxyItemize}
+\item {\bfseries{Binary Format}}\+:
+\begin{DoxyItemize}
+\item Fastest I/O performance
+\item Exact memory representation
+\end{DoxyItemize}
+\item {\bfseries{CSV Format}}\+:
+\begin{DoxyItemize}
+\item Comma-\/separated key-\/value pairs
+\item Spreadsheet compatible
+\end{DoxyItemize}
+\item {\bfseries{JSON Format}}\+:
+\begin{DoxyItemize}
+\item Structured data storage
+\item Web service friendly
+\end{DoxyItemize}
+\end{DoxyItemize}\hypertarget{index_workload_sec}{}\doxysection{Workload Generation}\label{index_workload_sec}
+Generate synthetic datasets\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./generate input.txt}
+
+\end{DoxyCode}
+
+
+/$\ast$$\ast$ 

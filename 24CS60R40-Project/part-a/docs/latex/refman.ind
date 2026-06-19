@@ -1,0 +1,284 @@
+\begin{theindex}
+
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/LoadFromFile.cpp}, 
+		\hyperpage{36}
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/btree.cpp}, 
+		\hyperpage{31}
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/btree.h}, 
+		\hyperpage{32}
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/generate.cpp}, 
+		\hyperpage{35}
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/mainpage.md}, 
+		\hyperpage{36}
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/persistent.cpp}, 
+		\hyperpage{36}
+  \item {/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/storage\_engine.cpp}, 
+		\hyperpage{37}
+
+  \indexspace
+
+  \item {ARCCache}
+    \subitem {ARCCache$<$ K, V $>$}, \hyperpage{11}
+  \item {ARCCache$<$ K, V $>$}, \hyperpage{11}
+    \subitem {ARCCache}, \hyperpage{11}
+    \subitem {get}, \hyperpage{12}
+    \subitem {put}, \hyperpage{12}
+    \subitem {remove}, \hyperpage{12}
+
+  \indexspace
+
+  \item {BACKUP\_TIME}
+    \subitem {storage\_engine.cpp}, \hyperpage{40}
+  \item {Bnode}
+    \subitem {Btree$<$ T $>$}, \hyperpage{15}
+  \item {Btree}
+    \subitem {Btree$<$ T $>$}, \hyperpage{16}
+  \item {Btree$<$ T $>$}, \hyperpage{13}
+    \subitem {Bnode}, \hyperpage{15}
+    \subitem {Btree}, \hyperpage{16}
+    \subitem {insert}, \hyperpage{16}
+    \subitem {loadFileInBatches}, \hyperpage{16}
+    \subitem {loadFromBinaryFile}, \hyperpage{16}
+    \subitem {loadFromCSV}, \hyperpage{16}
+    \subitem {loadFromJSON}, \hyperpage{17}
+    \subitem {remove}, \hyperpage{17}
+    \subitem {saveToBinaryFile}, \hyperpage{17}
+    \subitem {saveToCSV}, \hyperpage{17}
+    \subitem {saveToJSON}, \hyperpage{17}
+    \subitem {search}, \hyperpage{17}
+    \subitem {traverse}, \hyperpage{18}
+  \item {btree.h}
+    \subitem {operator$<$$<$}, \hyperpage{34}
+  \item {BUF\_SIZE}
+    \subitem {storage\_engine.cpp}, \hyperpage{40}
+
+  \indexspace
+
+  \item {cacheHits}
+    \subitem {storage\_engine.cpp}, \hyperpage{41}
+  \item {cacheMisses}
+    \subitem {storage\_engine.cpp}, \hyperpage{41}
+  \item {cleanOldFiles}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{25}
+  \item {COLOR\_BLUE}
+    \subitem {storage\_engine.cpp}, \hyperpage{41}
+  \item {COLOR\_CYAN}
+    \subitem {storage\_engine.cpp}, \hyperpage{42}
+  \item {COLOR\_GREEN}
+    \subitem {storage\_engine.cpp}, \hyperpage{42}
+  \item {COLOR\_RED}
+    \subitem {storage\_engine.cpp}, \hyperpage{42}
+  \item {COLOR\_RESET}
+    \subitem {storage\_engine.cpp}, \hyperpage{42}
+  \item {COLOR\_YELLOW}
+    \subitem {storage\_engine.cpp}, \hyperpage{42}
+
+  \indexspace
+
+  \item {del}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{25}
+  \item {display}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{25}
+
+  \indexspace
+
+  \item {enableANSI}
+    \subitem {storage\_engine.cpp}, \hyperpage{40}
+
+  \indexspace
+
+  \item {generate.cpp}
+    \subitem {main}, \hyperpage{35}
+  \item {generateWorkload}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{25}
+  \item {get}
+    \subitem {ARCCache$<$ K, V $>$}, \hyperpage{12}
+    \subitem {LFUCache$<$ K, V $>$}, \hyperpage{20}
+    \subitem {LRUCache$<$ K, V $>$}, \hyperpage{21}
+    \subitem {RandomReplacementCache$<$ K, V $>$}, \hyperpage{23}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{25}
+    \subitem {TTLCache$<$ K, V $>$}, \hyperpage{28}
+  \item {getCurrentTimestamp}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{26}
+
+  \indexspace
+
+  \item {handle\_command}
+    \subitem {storage\_engine.cpp}, \hyperpage{40}
+  \item {handle\_sigint}
+    \subitem {storage\_engine.cpp}, \hyperpage{40}
+
+  \indexspace
+
+  \item {insert}
+    \subitem {Btree$<$ T $>$}, \hyperpage{16}
+
+  \indexspace
+
+  \item {KeyExtractor$<$ std::pair$<$ K, V $>$ $>$}, \hyperpage{18}
+    \subitem {operator()}, \hyperpage{19}
+  \item {KeyExtractor$<$ T $>$}, \hyperpage{18}
+    \subitem {operator()}, \hyperpage{18}
+
+  \indexspace
+
+  \item {LFUCache}
+    \subitem {LFUCache$<$ K, V $>$}, \hyperpage{20}
+  \item {LFUCache$<$ K, V $>$}, \hyperpage{19}
+    \subitem {get}, \hyperpage{20}
+    \subitem {LFUCache}, \hyperpage{20}
+    \subitem {put}, \hyperpage{20}
+    \subitem {remove}, \hyperpage{20}
+  \item {LoadBatch}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{26}
+  \item {loadFileInBatches}
+    \subitem {Btree$<$ T $>$}, \hyperpage{16}
+  \item {loadFromBinaryFile}
+    \subitem {Btree$<$ T $>$}, \hyperpage{16}
+  \item {loadFromCSV}
+    \subitem {Btree$<$ T $>$}, \hyperpage{16}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{26}
+  \item {loadFromFile}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{26}
+  \item {loadFromJSON}
+    \subitem {Btree$<$ T $>$}, \hyperpage{17}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{26}
+  \item {loadLatestBTree}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{26}
+  \item {LRUCache}
+    \subitem {LRUCache$<$ K, V $>$}, \hyperpage{21}
+  \item {LRUCache$<$ K, V $>$}, \hyperpage{21}
+    \subitem {get}, \hyperpage{21}
+    \subitem {LRUCache}, \hyperpage{21}
+    \subitem {put}, \hyperpage{21}
+    \subitem {remove}, \hyperpage{22}
+
+  \indexspace
+
+  \item {main}
+    \subitem {generate.cpp}, \hyperpage{35}
+    \subitem {storage\_engine.cpp}, \hyperpage{41}
+  \item {MAX\_EVENTS}
+    \subitem {storage\_engine.cpp}, \hyperpage{40}
+
+  \indexspace
+
+  \item {operator$<$$<$}
+    \subitem {btree.h}, \hyperpage{34}
+  \item {operator()}
+    \subitem {KeyExtractor$<$ std::pair$<$ K, V $>$ $>$}, 
+		\hyperpage{19}
+    \subitem {KeyExtractor$<$ T $>$}, \hyperpage{18}
+
+  \indexspace
+
+  \item {parse\_resp}
+    \subitem {storage\_engine.cpp}, \hyperpage{41}
+  \item {PORT}
+    \subitem {storage\_engine.cpp}, \hyperpage{40}
+  \item {put}
+    \subitem {ARCCache$<$ K, V $>$}, \hyperpage{12}
+    \subitem {LFUCache$<$ K, V $>$}, \hyperpage{20}
+    \subitem {LRUCache$<$ K, V $>$}, \hyperpage{21}
+    \subitem {RandomReplacementCache$<$ K, V $>$}, \hyperpage{23}
+    \subitem {TTLCache$<$ K, V $>$}, \hyperpage{28}
+
+  \indexspace
+
+  \item {RandomReplacementCache}
+    \subitem {RandomReplacementCache$<$ K, V $>$}, \hyperpage{23}
+  \item {RandomReplacementCache$<$ K, V $>$}, \hyperpage{22}
+    \subitem {get}, \hyperpage{23}
+    \subitem {put}, \hyperpage{23}
+    \subitem {RandomReplacementCache}, \hyperpage{23}
+    \subitem {remove}, \hyperpage{23}
+  \item {remove}
+    \subitem {ARCCache$<$ K, V $>$}, \hyperpage{12}
+    \subitem {Btree$<$ T $>$}, \hyperpage{17}
+    \subitem {LFUCache$<$ K, V $>$}, \hyperpage{20}
+    \subitem {LRUCache$<$ K, V $>$}, \hyperpage{22}
+    \subitem {RandomReplacementCache$<$ K, V $>$}, \hyperpage{23}
+    \subitem {TTLCache$<$ K, V $>$}, \hyperpage{29}
+  \item {running}
+    \subitem {storage\_engine.cpp}, \hyperpage{42}
+
+  \indexspace
+
+  \item {saveBTree}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{27}
+  \item {saveToBinaryFile}
+    \subitem {Btree$<$ T $>$}, \hyperpage{17}
+  \item {saveToCSV}
+    \subitem {Btree$<$ T $>$}, \hyperpage{17}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{27}
+  \item {saveToFile}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{27}
+  \item {saveToJSON}
+    \subitem {Btree$<$ T $>$}, \hyperpage{17}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{27}
+  \item {search}
+    \subitem {Btree$<$ T $>$}, \hyperpage{17}
+  \item {set}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{27}
+  \item {set\_nonblock}
+    \subitem {storage\_engine.cpp}, \hyperpage{41}
+  \item {signalHandler}
+    \subitem {storage\_engine.cpp}, \hyperpage{41}
+  \item {stop}
+    \subitem {storage\_engine.cpp}, \hyperpage{42}
+  \item {storage\_engine.cpp}
+    \subitem {BACKUP\_TIME}, \hyperpage{40}
+    \subitem {BUF\_SIZE}, \hyperpage{40}
+    \subitem {cacheHits}, \hyperpage{41}
+    \subitem {cacheMisses}, \hyperpage{41}
+    \subitem {COLOR\_BLUE}, \hyperpage{41}
+    \subitem {COLOR\_CYAN}, \hyperpage{42}
+    \subitem {COLOR\_GREEN}, \hyperpage{42}
+    \subitem {COLOR\_RED}, \hyperpage{42}
+    \subitem {COLOR\_RESET}, \hyperpage{42}
+    \subitem {COLOR\_YELLOW}, \hyperpage{42}
+    \subitem {enableANSI}, \hyperpage{40}
+    \subitem {handle\_command}, \hyperpage{40}
+    \subitem {handle\_sigint}, \hyperpage{40}
+    \subitem {main}, \hyperpage{41}
+    \subitem {MAX\_EVENTS}, \hyperpage{40}
+    \subitem {parse\_resp}, \hyperpage{41}
+    \subitem {PORT}, \hyperpage{40}
+    \subitem {running}, \hyperpage{42}
+    \subitem {set\_nonblock}, \hyperpage{41}
+    \subitem {signalHandler}, \hyperpage{41}
+    \subitem {stop}, \hyperpage{42}
+  \item {StorageEngine}
+    \subitem {StorageEngine$<$ K, V $>$}, \hyperpage{24}
+  \item {StorageEngine$<$ K, V $>$}, \hyperpage{24}
+    \subitem {cleanOldFiles}, \hyperpage{25}
+    \subitem {del}, \hyperpage{25}
+    \subitem {display}, \hyperpage{25}
+    \subitem {generateWorkload}, \hyperpage{25}
+    \subitem {get}, \hyperpage{25}
+    \subitem {getCurrentTimestamp}, \hyperpage{26}
+    \subitem {LoadBatch}, \hyperpage{26}
+    \subitem {loadFromCSV}, \hyperpage{26}
+    \subitem {loadFromFile}, \hyperpage{26}
+    \subitem {loadFromJSON}, \hyperpage{26}
+    \subitem {loadLatestBTree}, \hyperpage{26}
+    \subitem {saveBTree}, \hyperpage{27}
+    \subitem {saveToCSV}, \hyperpage{27}
+    \subitem {saveToFile}, \hyperpage{27}
+    \subitem {saveToJSON}, \hyperpage{27}
+    \subitem {set}, \hyperpage{27}
+    \subitem {StorageEngine}, \hyperpage{24}
+
+  \indexspace
+
+  \item {traverse}
+    \subitem {Btree$<$ T $>$}, \hyperpage{18}
+  \item {TTLCache}
+    \subitem {TTLCache$<$ K, V $>$}, \hyperpage{28}
+  \item {TTLCache$<$ K, V $>$}, \hyperpage{28}
+    \subitem {get}, \hyperpage{28}
+    \subitem {put}, \hyperpage{28}
+    \subitem {remove}, \hyperpage{29}
+    \subitem {TTLCache}, \hyperpage{28}
+
+\end{theindex}

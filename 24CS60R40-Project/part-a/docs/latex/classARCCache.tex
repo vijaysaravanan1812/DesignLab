@@ -1,0 +1,73 @@
+\hypertarget{classARCCache}{}\doxysection{ARCCache$<$ K, V $>$ Class Template Reference}
+\label{classARCCache}\index{ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}}
+
+
+Description\+: Implements an Adaptive Replacement Cache (ARC). ARC dynamically adjusts between recency-\/based and frequency-\/based caching to optimize performance.~\newline
+ Key Features\+:~\newline
+ Maintains multiple lists (T1, B1, T2, B2) to manage recency and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+ Dynamically adjusts cache partitioning using parameter p.~\newline
+.  
+
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classARCCache_adb7a51e9889c6e47baae95385fb9dc1b}{ARCCache}} (int cap)
+\item 
+bool \mbox{\hyperlink{classARCCache_a643460d549bca3812fb31ce3423b67e1}{get}} (const K \&key, V \&value)
+\item 
+void \mbox{\hyperlink{classARCCache_af64d1a56aabd30486511f18fcdcd6971}{put}} (const K \&key, const V \&value)
+\item 
+void \mbox{\hyperlink{classARCCache_a48d80af96f00c029bc711910cffdbbff}{remove}} (const K \&key)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename K, typename V$>$\newline
+class ARCCache$<$ K, V $>$}
+
+Description\+: Implements an Adaptive Replacement Cache (ARC). ARC dynamically adjusts between recency-\/based and frequency-\/based caching to optimize performance.~\newline
+ Key Features\+:~\newline
+ Maintains multiple lists (T1, B1, T2, B2) to manage recency and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+ Dynamically adjusts cache partitioning using parameter p.~\newline
+. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classARCCache_adb7a51e9889c6e47baae95385fb9dc1b}\label{classARCCache_adb7a51e9889c6e47baae95385fb9dc1b}} 
+\index{ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}!ARCCache@{ARCCache}}
+\index{ARCCache@{ARCCache}!ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{ARCCache()}{ARCCache()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+\mbox{\hyperlink{classARCCache}{ARCCache}}$<$ K, V $>$\+::\mbox{\hyperlink{classARCCache}{ARCCache}} (\begin{DoxyParamCaption}\item[{int}]{cap }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classARCCache_a643460d549bca3812fb31ce3423b67e1}\label{classARCCache_a643460d549bca3812fb31ce3423b67e1}} 
+\index{ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}!get@{get}}
+\index{get@{get}!ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+bool \mbox{\hyperlink{classARCCache}{ARCCache}}$<$ K, V $>$\+::get (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classARCCache_af64d1a56aabd30486511f18fcdcd6971}\label{classARCCache_af64d1a56aabd30486511f18fcdcd6971}} 
+\index{ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}!put@{put}}
+\index{put@{put}!ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{put()}{put()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classARCCache}{ARCCache}}$<$ K, V $>$\+::put (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{const V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classARCCache_a48d80af96f00c029bc711910cffdbbff}\label{classARCCache_a48d80af96f00c029bc711910cffdbbff}} 
+\index{ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}!remove@{remove}}
+\index{remove@{remove}!ARCCache$<$ K, V $>$@{ARCCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classARCCache}{ARCCache}}$<$ K, V $>$\+::remove (\begin{DoxyParamCaption}\item[{const K \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/a/src/\+Storage/\mbox{\hyperlink{storage__engine_8cpp}{storage\+\_\+engine.\+cpp}}\end{DoxyCompactItemize}

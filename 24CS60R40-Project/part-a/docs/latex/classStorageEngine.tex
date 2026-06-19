@@ -1,0 +1,192 @@
+\hypertarget{classStorageEngine}{}\doxysection{Storage\+Engine$<$ K, V $>$ Class Template Reference}
+\label{classStorageEngine}\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+
+
+Description\+: A comprehensive storage engine that integrates multiple caching strategies (ARC, LRU, LFU, TTL, Random Replacement) with a B-\/tree for persistent storage.~\newline
+ Key Features\+:~\newline
+ Provides multi-\/level caching (l1\+Cache to l5\+Cache). Uses a B-\/tree for persistent data management.~\newline
+ Supports operations like set, get, and del.~\newline
+ Includes utility functions for saving/loading data in various formats (CSV, JSON, binary).~\newline
+ Offers workload generation and backup functionalities.~\newline
+.  
+
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classStorageEngine_a64255a3a51f77f99c5059112f29daa1f}{Storage\+Engine}} (int degree, int l1\+Size, int l2\+Size, int l3\+Size, int l4\+Time\+In\+Sec, int l5\+Size)
+\item 
+bool \mbox{\hyperlink{classStorageEngine_a42be2c8a860ed4d3cdbb54da84bb06a0}{set}} (const K \&key, const V \&value)
+\item 
+V \mbox{\hyperlink{classStorageEngine_af520ccd5d4c3bb7c3ce2460409d89075}{get}} (const K \&key)
+\item 
+bool \mbox{\hyperlink{classStorageEngine_a6d8c5855500b366e90daa2e3ff3a6907}{del}} (const K \&key)
+\item 
+void \mbox{\hyperlink{classStorageEngine_ae8118cb32b40a2190334bcd1864d7022}{display}} ()
+\item 
+void \mbox{\hyperlink{classStorageEngine_ab5ec7709fdffbcfcc5f50f2aee967c00}{save\+To\+File}} (const string \&filename)
+\item 
+void \mbox{\hyperlink{classStorageEngine_afff7f8891be396c41217e1bb25ac711e}{load\+From\+File}} (const string \&filename)
+\item 
+void \mbox{\hyperlink{classStorageEngine_abe755b14dfcc22a3535dc8c4f9cbb88e}{save\+To\+CSV}} (const string \&filename)
+\item 
+void \mbox{\hyperlink{classStorageEngine_a90961b1e67f7498ddfb6cf5152d2c0e6}{load\+From\+CSV}} (const string \&filename)
+\item 
+void \mbox{\hyperlink{classStorageEngine_af7d2ea8b82f35717c1c3624a4aa20e65}{save\+To\+JSON}} (const string \&filename)
+\item 
+void \mbox{\hyperlink{classStorageEngine_a5d63f14ec64fa14a3985c91f04994ff3}{load\+From\+JSON}} (const string \&filename)
+\item 
+void \mbox{\hyperlink{classStorageEngine_a39f2dab23eb6ec107ee3bd8d2c33bcc8}{Load\+Batch}} (const string \&filename, const int Batch\+Size)
+\item 
+void \mbox{\hyperlink{classStorageEngine_aa58449425d0939fbfa486a8973bf82da}{generate\+Workload}} (const string \&filename, int num\+Operations)
+\item 
+std\+::string \mbox{\hyperlink{classStorageEngine_a576a3c6f2bffaa20b0b137df88a5992a}{get\+Current\+Timestamp}} ()
+\item 
+void \mbox{\hyperlink{classStorageEngine_a2b51f772eb836c458a440fad8bd8f9dd}{save\+BTree}} ()
+\item 
+bool \mbox{\hyperlink{classStorageEngine_aec4f0173a99f57055e3dc0154f18d3bb}{load\+Latest\+BTree}} ()
+\item 
+void \mbox{\hyperlink{classStorageEngine_a9c7965166482b88fe91e1e4584e4d72f}{clean\+Old\+Files}} (const std\+::string \&directory)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename K, typename V$>$\newline
+class Storage\+Engine$<$ K, V $>$}
+
+Description\+: A comprehensive storage engine that integrates multiple caching strategies (ARC, LRU, LFU, TTL, Random Replacement) with a B-\/tree for persistent storage.~\newline
+ Key Features\+:~\newline
+ Provides multi-\/level caching (l1\+Cache to l5\+Cache). Uses a B-\/tree for persistent data management.~\newline
+ Supports operations like set, get, and del.~\newline
+ Includes utility functions for saving/loading data in various formats (CSV, JSON, binary).~\newline
+ Offers workload generation and backup functionalities.~\newline
+. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classStorageEngine_a64255a3a51f77f99c5059112f29daa1f}\label{classStorageEngine_a64255a3a51f77f99c5059112f29daa1f}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!StorageEngine@{StorageEngine}}
+\index{StorageEngine@{StorageEngine}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{StorageEngine()}{StorageEngine()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+\mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::\mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} (\begin{DoxyParamCaption}\item[{int}]{degree,  }\item[{int}]{l1\+Size,  }\item[{int}]{l2\+Size,  }\item[{int}]{l3\+Size,  }\item[{int}]{l4\+Time\+In\+Sec,  }\item[{int}]{l5\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classStorageEngine_a9c7965166482b88fe91e1e4584e4d72f}\label{classStorageEngine_a9c7965166482b88fe91e1e4584e4d72f}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!cleanOldFiles@{cleanOldFiles}}
+\index{cleanOldFiles@{cleanOldFiles}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{cleanOldFiles()}{cleanOldFiles()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::clean\+Old\+Files (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{directory }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_a6d8c5855500b366e90daa2e3ff3a6907}\label{classStorageEngine_a6d8c5855500b366e90daa2e3ff3a6907}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!del@{del}}
+\index{del@{del}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{del()}{del()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+bool \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::del (\begin{DoxyParamCaption}\item[{const K \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_ae8118cb32b40a2190334bcd1864d7022}\label{classStorageEngine_ae8118cb32b40a2190334bcd1864d7022}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!display@{display}}
+\index{display@{display}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{display()}{display()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::display (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_aa58449425d0939fbfa486a8973bf82da}\label{classStorageEngine_aa58449425d0939fbfa486a8973bf82da}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!generateWorkload@{generateWorkload}}
+\index{generateWorkload@{generateWorkload}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{generateWorkload()}{generateWorkload()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::generate\+Workload (\begin{DoxyParamCaption}\item[{const string \&}]{filename,  }\item[{int}]{num\+Operations }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_af520ccd5d4c3bb7c3ce2460409d89075}\label{classStorageEngine_af520ccd5d4c3bb7c3ce2460409d89075}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!get@{get}}
+\index{get@{get}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+V \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::get (\begin{DoxyParamCaption}\item[{const K \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_a576a3c6f2bffaa20b0b137df88a5992a}\label{classStorageEngine_a576a3c6f2bffaa20b0b137df88a5992a}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!getCurrentTimestamp@{getCurrentTimestamp}}
+\index{getCurrentTimestamp@{getCurrentTimestamp}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{getCurrentTimestamp()}{getCurrentTimestamp()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+std\+::string \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::get\+Current\+Timestamp (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_a39f2dab23eb6ec107ee3bd8d2c33bcc8}\label{classStorageEngine_a39f2dab23eb6ec107ee3bd8d2c33bcc8}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!LoadBatch@{LoadBatch}}
+\index{LoadBatch@{LoadBatch}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{LoadBatch()}{LoadBatch()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::Load\+Batch (\begin{DoxyParamCaption}\item[{const string \&}]{filename,  }\item[{const int}]{Batch\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_a90961b1e67f7498ddfb6cf5152d2c0e6}\label{classStorageEngine_a90961b1e67f7498ddfb6cf5152d2c0e6}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!loadFromCSV@{loadFromCSV}}
+\index{loadFromCSV@{loadFromCSV}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{loadFromCSV()}{loadFromCSV()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::load\+From\+CSV (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_afff7f8891be396c41217e1bb25ac711e}\label{classStorageEngine_afff7f8891be396c41217e1bb25ac711e}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!loadFromFile@{loadFromFile}}
+\index{loadFromFile@{loadFromFile}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{loadFromFile()}{loadFromFile()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::load\+From\+File (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_a5d63f14ec64fa14a3985c91f04994ff3}\label{classStorageEngine_a5d63f14ec64fa14a3985c91f04994ff3}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!loadFromJSON@{loadFromJSON}}
+\index{loadFromJSON@{loadFromJSON}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{loadFromJSON()}{loadFromJSON()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::load\+From\+JSON (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_aec4f0173a99f57055e3dc0154f18d3bb}\label{classStorageEngine_aec4f0173a99f57055e3dc0154f18d3bb}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!loadLatestBTree@{loadLatestBTree}}
+\index{loadLatestBTree@{loadLatestBTree}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{loadLatestBTree()}{loadLatestBTree()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+bool \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::load\+Latest\+BTree (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_a2b51f772eb836c458a440fad8bd8f9dd}\label{classStorageEngine_a2b51f772eb836c458a440fad8bd8f9dd}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!saveBTree@{saveBTree}}
+\index{saveBTree@{saveBTree}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{saveBTree()}{saveBTree()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::save\+BTree (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_abe755b14dfcc22a3535dc8c4f9cbb88e}\label{classStorageEngine_abe755b14dfcc22a3535dc8c4f9cbb88e}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!saveToCSV@{saveToCSV}}
+\index{saveToCSV@{saveToCSV}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{saveToCSV()}{saveToCSV()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::save\+To\+CSV (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_ab5ec7709fdffbcfcc5f50f2aee967c00}\label{classStorageEngine_ab5ec7709fdffbcfcc5f50f2aee967c00}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!saveToFile@{saveToFile}}
+\index{saveToFile@{saveToFile}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{saveToFile()}{saveToFile()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::save\+To\+File (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_af7d2ea8b82f35717c1c3624a4aa20e65}\label{classStorageEngine_af7d2ea8b82f35717c1c3624a4aa20e65}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!saveToJSON@{saveToJSON}}
+\index{saveToJSON@{saveToJSON}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{saveToJSON()}{saveToJSON()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::save\+To\+JSON (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classStorageEngine_a42be2c8a860ed4d3cdbb54da84bb06a0}\label{classStorageEngine_a42be2c8a860ed4d3cdbb54da84bb06a0}} 
+\index{StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}!set@{set}}
+\index{set@{set}!StorageEngine$<$ K, V $>$@{StorageEngine$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{set()}{set()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+bool \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ K, V $>$\+::set (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{const V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/a/src/\+Storage/\mbox{\hyperlink{storage__engine_8cpp}{storage\+\_\+engine.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,73 @@
+\hypertarget{classLFUCache}{}\doxysection{LFUCache$<$ K, V $>$ Class Template Reference}
+\label{classLFUCache}\index{LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}}
+
+
+Description\+: Implements a Least Frequently Used (LFU) cache. This cache evicts items that are accessed least frequently when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Maintains a frequency map for tracking access frequencies.~\newline
+ Uses a Node structure to store key, value, and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+.  
+
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLFUCache_ad20efb471c139d55e8e854fc807fdeb0}{LFUCache}} (int cap)
+\item 
+bool \mbox{\hyperlink{classLFUCache_a2b68aa5005ef5892f693fd250c4f3cc3}{get}} (const K \&key, V \&value)
+\item 
+void \mbox{\hyperlink{classLFUCache_ad5d8964c7b43f43a8d711979dc400ffe}{put}} (const K \&key, const V \&value)
+\item 
+void \mbox{\hyperlink{classLFUCache_ace48dfd639c04fc151078460b9aa4cb6}{remove}} (const K \&key)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename K, typename V$>$\newline
+class LFUCache$<$ K, V $>$}
+
+Description\+: Implements a Least Frequently Used (LFU) cache. This cache evicts items that are accessed least frequently when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Maintains a frequency map for tracking access frequencies.~\newline
+ Uses a Node structure to store key, value, and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classLFUCache_ad20efb471c139d55e8e854fc807fdeb0}\label{classLFUCache_ad20efb471c139d55e8e854fc807fdeb0}} 
+\index{LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}!LFUCache@{LFUCache}}
+\index{LFUCache@{LFUCache}!LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{LFUCache()}{LFUCache()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+\mbox{\hyperlink{classLFUCache}{LFUCache}}$<$ K, V $>$\+::\mbox{\hyperlink{classLFUCache}{LFUCache}} (\begin{DoxyParamCaption}\item[{int}]{cap }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classLFUCache_a2b68aa5005ef5892f693fd250c4f3cc3}\label{classLFUCache_a2b68aa5005ef5892f693fd250c4f3cc3}} 
+\index{LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}!get@{get}}
+\index{get@{get}!LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+bool \mbox{\hyperlink{classLFUCache}{LFUCache}}$<$ K, V $>$\+::get (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classLFUCache_ad5d8964c7b43f43a8d711979dc400ffe}\label{classLFUCache_ad5d8964c7b43f43a8d711979dc400ffe}} 
+\index{LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}!put@{put}}
+\index{put@{put}!LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{put()}{put()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classLFUCache}{LFUCache}}$<$ K, V $>$\+::put (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{const V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classLFUCache_ace48dfd639c04fc151078460b9aa4cb6}\label{classLFUCache_ace48dfd639c04fc151078460b9aa4cb6}} 
+\index{LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}!remove@{remove}}
+\index{remove@{remove}!LFUCache$<$ K, V $>$@{LFUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classLFUCache}{LFUCache}}$<$ K, V $>$\+::remove (\begin{DoxyParamCaption}\item[{const K \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/a/src/\+Storage/\mbox{\hyperlink{storage__engine_8cpp}{storage\+\_\+engine.\+cpp}}\end{DoxyCompactItemize}

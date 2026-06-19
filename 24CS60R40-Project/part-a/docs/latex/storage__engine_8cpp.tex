@@ -1,0 +1,275 @@
+\hypertarget{storage__engine_8cpp}{}\doxysection{/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/a/src/\+Storage/storage\+\_\+engine.cpp File Reference}
+\label{storage__engine_8cpp}\index{/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/storage\_engine.cpp@{/home/vijay/Documents/DesignLab/Project/part-\/a/src/Storage/storage\_engine.cpp}}
+
+
+This file contains the implementation of storage engine methods.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+set$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$list$>$}\newline
+{\ttfamily \#include $<$readline/readline.\+h$>$}\newline
+{\ttfamily \#include $<$readline/history.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}btree.\+cpp\char`\"{}}\newline
+{\ttfamily \#include $<$csignal$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$sys/epoll.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$signal.\+h$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$ctime$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$filesystem$>$}\newline
+Include dependency graph for storage\+\_\+engine.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{storage__engine_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classLFUCache}{LFUCache$<$ K, V $>$}}
+\begin{DoxyCompactList}\small\item\em Description\+: Implements a Least Frequently Used (LFU) cache. This cache evicts items that are accessed least frequently when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Maintains a frequency map for tracking access frequencies.~\newline
+ Uses a Node structure to store key, value, and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classLRUCache}{LRUCache$<$ K, V $>$}}
+\begin{DoxyCompactList}\small\item\em Description\+: Implements a Least Recently Used (LRU) cache. Items that have not been accessed recently are evicted when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Uses a doubly linked list (lru\+List) and an unordered map (cache) for efficient access and eviction.~\newline
+ Supports operations like get, put, and remove.~\newline
+. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classARCCache}{ARCCache$<$ K, V $>$}}
+\begin{DoxyCompactList}\small\item\em Description\+: Implements an Adaptive Replacement Cache (ARC). ARC dynamically adjusts between recency-\/based and frequency-\/based caching to optimize performance.~\newline
+ Key Features\+:~\newline
+ Maintains multiple lists (T1, B1, T2, B2) to manage recency and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+ Dynamically adjusts cache partitioning using parameter p.~\newline
+. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classRandomReplacementCache}{Random\+Replacement\+Cache$<$ K, V $>$}}
+\begin{DoxyCompactList}\small\item\em Description\+: Implements a cache with random replacement policy. When the cache exceeds its capacity, it randomly evicts an item.~\newline
+ Key Features\+:~\newline
+ Uses an unordered map (cache) for storage.~\newline
+ Supports operations like get, put, and remove~\newline
+. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classTTLCache}{TTLCache$<$ K, V $>$}}
+\begin{DoxyCompactList}\small\item\em Description\+: Implements a Time-\/\+To-\/\+Live (TTL) cache. Each item has an expiration time, after which it is invalidated.~\newline
+ Key Features\+:~\newline
+ Uses a Cache\+Entry structure to store value and expiration time.~\newline
+ Automatically removes expired entries during access.~\newline
+ Supports operations like get, put, and remove.~\newline
+. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classStorageEngine}{Storage\+Engine$<$ K, V $>$}}
+\begin{DoxyCompactList}\small\item\em Description\+: A comprehensive storage engine that integrates multiple caching strategies (ARC, LRU, LFU, TTL, Random Replacement) with a B-\/tree for persistent storage.~\newline
+ Key Features\+:~\newline
+ Provides multi-\/level caching (l1\+Cache to l5\+Cache). Uses a B-\/tree for persistent data management.~\newline
+ Supports operations like set, get, and del.~\newline
+ Includes utility functions for saving/loading data in various formats (CSV, JSON, binary).~\newline
+ Offers workload generation and backup functionalities.~\newline
+. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{storage__engine_8cpp_a614217d263be1fb1a5f76e2ff7be19a2}{PORT}}~8080
+\item 
+\#define \mbox{\hyperlink{storage__engine_8cpp_ae42954bb8545d24e3e9dcde5920c9a0b}{MAX\+\_\+\+EVENTS}}~10000
+\item 
+\#define \mbox{\hyperlink{storage__engine_8cpp_a6821bafc3c88dfb2e433a095df9940c6}{BUF\+\_\+\+SIZE}}~1024
+\item 
+\#define \mbox{\hyperlink{storage__engine_8cpp_aec2e5baef03d06d30e247ba5d04f4467}{BACKUP\+\_\+\+TIME}}~60
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{storage__engine_8cpp_a8bfc90b3fb9344e9caafec953baacc0b}{handle\+\_\+sigint}} (int sig)
+\item 
+int \mbox{\hyperlink{storage__engine_8cpp_a782af6a8f56c14fd99b0c3b2bb6347ed}{set\+\_\+nonblock}} (int fd)
+\item 
+void \mbox{\hyperlink{storage__engine_8cpp_a9e4c701371223edfa8e562d0e8797851}{enable\+ANSI}} ()
+\item 
+void \mbox{\hyperlink{storage__engine_8cpp_a8ee3282bc313e547dbbb8d4f4010db61}{signal\+Handler}} (int signum)
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{storage__engine_8cpp_ade44e030589bf08e90c744ab3b5dea04}{parse\+\_\+resp}} (const std\+::string \&input)
+\item 
+std\+::string \mbox{\hyperlink{storage__engine_8cpp_ac1e3ac13f8ff080a573277b80577857a}{handle\+\_\+command}} (const std\+::vector$<$ std\+::string $>$ \&tokens, \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ int, std\+::string $>$ \&storage)
+\item 
+int \mbox{\hyperlink{storage__engine_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+volatile int \mbox{\hyperlink{storage__engine_8cpp_af1f449cc09f8d36befcce07bc38c29c0}{running}} = 1
+\item 
+const string \mbox{\hyperlink{storage__engine_8cpp_a189e7e6af22a24a155c20464a40bf60e}{COLOR\+\_\+\+RESET}} = \char`\"{}\textbackslash{}033\mbox{[}0m\char`\"{}
+\item 
+const string \mbox{\hyperlink{storage__engine_8cpp_afd97c23d3797fd748d83eb43473337e8}{COLOR\+\_\+\+CYAN}} = \char`\"{}\textbackslash{}033\mbox{[}36m\char`\"{}
+\item 
+const string \mbox{\hyperlink{storage__engine_8cpp_a175b558de7fb4c3f5ffcaef972dd70d2}{COLOR\+\_\+\+GREEN}} = \char`\"{}\textbackslash{}033\mbox{[}32m\char`\"{}
+\item 
+const string \mbox{\hyperlink{storage__engine_8cpp_a6263e9bcfcc5f86d6d7429933c896390}{COLOR\+\_\+\+RED}} = \char`\"{}\textbackslash{}033\mbox{[}31m\char`\"{}
+\item 
+const string \mbox{\hyperlink{storage__engine_8cpp_ad73e9d7464bd2cfc737a6b4567b2cb68}{COLOR\+\_\+\+YELLOW}} = \char`\"{}\textbackslash{}033\mbox{[}33m\char`\"{}
+\item 
+const string \mbox{\hyperlink{storage__engine_8cpp_a1a0e1cd810dd077b9e93f181e6059652}{COLOR\+\_\+\+BLUE}} = \char`\"{}\textbackslash{}033\mbox{[}34m\char`\"{}
+\item 
+volatile sig\+\_\+atomic\+\_\+t \mbox{\hyperlink{storage__engine_8cpp_a3e15cc597a247a7600b92404d08940e8}{stop}} = 0
+\item 
+int \mbox{\hyperlink{storage__engine_8cpp_a20b959a4894956b248e56830d8eaf65d}{cache\+Hits}} = 0
+\item 
+int \mbox{\hyperlink{storage__engine_8cpp_aa0666dd7ea4f92620ecb614055dbebe1}{cache\+Misses}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+This file contains the implementation of storage engine methods. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{storage__engine_8cpp_aec2e5baef03d06d30e247ba5d04f4467}\label{storage__engine_8cpp_aec2e5baef03d06d30e247ba5d04f4467}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!BACKUP\_TIME@{BACKUP\_TIME}}
+\index{BACKUP\_TIME@{BACKUP\_TIME}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{BACKUP\_TIME}{BACKUP\_TIME}}
+{\footnotesize\ttfamily \#define BACKUP\+\_\+\+TIME~60}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a6821bafc3c88dfb2e433a095df9940c6}\label{storage__engine_8cpp_a6821bafc3c88dfb2e433a095df9940c6}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!BUF\_SIZE@{BUF\_SIZE}}
+\index{BUF\_SIZE@{BUF\_SIZE}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{BUF\_SIZE}{BUF\_SIZE}}
+{\footnotesize\ttfamily \#define BUF\+\_\+\+SIZE~1024}
+
+\mbox{\Hypertarget{storage__engine_8cpp_ae42954bb8545d24e3e9dcde5920c9a0b}\label{storage__engine_8cpp_ae42954bb8545d24e3e9dcde5920c9a0b}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!MAX\_EVENTS@{MAX\_EVENTS}}
+\index{MAX\_EVENTS@{MAX\_EVENTS}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{MAX\_EVENTS}{MAX\_EVENTS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+EVENTS~10000}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a614217d263be1fb1a5f76e2ff7be19a2}\label{storage__engine_8cpp_a614217d263be1fb1a5f76e2ff7be19a2}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!PORT@{PORT}}
+\index{PORT@{PORT}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{PORT}{PORT}}
+{\footnotesize\ttfamily \#define PORT~8080}
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{storage__engine_8cpp_a9e4c701371223edfa8e562d0e8797851}\label{storage__engine_8cpp_a9e4c701371223edfa8e562d0e8797851}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!enableANSI@{enableANSI}}
+\index{enableANSI@{enableANSI}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{enableANSI()}{enableANSI()}}
+{\footnotesize\ttfamily void enable\+ANSI (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{storage__engine_8cpp_ac1e3ac13f8ff080a573277b80577857a}\label{storage__engine_8cpp_ac1e3ac13f8ff080a573277b80577857a}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!handle\_command@{handle\_command}}
+\index{handle\_command@{handle\_command}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{handle\_command()}{handle\_command()}}
+{\footnotesize\ttfamily std\+::string handle\+\_\+command (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::string $>$ \&}]{tokens,  }\item[{\mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}$<$ int, std\+::string $>$ \&}]{storage }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a8bfc90b3fb9344e9caafec953baacc0b}\label{storage__engine_8cpp_a8bfc90b3fb9344e9caafec953baacc0b}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!handle\_sigint@{handle\_sigint}}
+\index{handle\_sigint@{handle\_sigint}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{handle\_sigint()}{handle\_sigint()}}
+{\footnotesize\ttfamily void handle\+\_\+sigint (\begin{DoxyParamCaption}\item[{int}]{sig }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{storage__engine_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{storage__engine_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!main@{main}}
+\index{main@{main}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{storage__engine_8cpp_ade44e030589bf08e90c744ab3b5dea04}\label{storage__engine_8cpp_ade44e030589bf08e90c744ab3b5dea04}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!parse\_resp@{parse\_resp}}
+\index{parse\_resp@{parse\_resp}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{parse\_resp()}{parse\_resp()}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::string$>$ parse\+\_\+resp (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{input }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a782af6a8f56c14fd99b0c3b2bb6347ed}\label{storage__engine_8cpp_a782af6a8f56c14fd99b0c3b2bb6347ed}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!set\_nonblock@{set\_nonblock}}
+\index{set\_nonblock@{set\_nonblock}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{set\_nonblock()}{set\_nonblock()}}
+{\footnotesize\ttfamily int set\+\_\+nonblock (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a8ee3282bc313e547dbbb8d4f4010db61}\label{storage__engine_8cpp_a8ee3282bc313e547dbbb8d4f4010db61}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!signalHandler@{signalHandler}}
+\index{signalHandler@{signalHandler}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{signalHandler()}{signalHandler()}}
+{\footnotesize\ttfamily void signal\+Handler (\begin{DoxyParamCaption}\item[{int}]{signum }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{storage__engine_8cpp_a20b959a4894956b248e56830d8eaf65d}\label{storage__engine_8cpp_a20b959a4894956b248e56830d8eaf65d}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!cacheHits@{cacheHits}}
+\index{cacheHits@{cacheHits}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{cacheHits}{cacheHits}}
+{\footnotesize\ttfamily int cache\+Hits = 0}
+
+\mbox{\Hypertarget{storage__engine_8cpp_aa0666dd7ea4f92620ecb614055dbebe1}\label{storage__engine_8cpp_aa0666dd7ea4f92620ecb614055dbebe1}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!cacheMisses@{cacheMisses}}
+\index{cacheMisses@{cacheMisses}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{cacheMisses}{cacheMisses}}
+{\footnotesize\ttfamily int cache\+Misses = 0}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a1a0e1cd810dd077b9e93f181e6059652}\label{storage__engine_8cpp_a1a0e1cd810dd077b9e93f181e6059652}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!COLOR\_BLUE@{COLOR\_BLUE}}
+\index{COLOR\_BLUE@{COLOR\_BLUE}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{COLOR\_BLUE}{COLOR\_BLUE}}
+{\footnotesize\ttfamily const string COLOR\+\_\+\+BLUE = \char`\"{}\textbackslash{}033\mbox{[}34m\char`\"{}}
+
+\mbox{\Hypertarget{storage__engine_8cpp_afd97c23d3797fd748d83eb43473337e8}\label{storage__engine_8cpp_afd97c23d3797fd748d83eb43473337e8}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!COLOR\_CYAN@{COLOR\_CYAN}}
+\index{COLOR\_CYAN@{COLOR\_CYAN}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{COLOR\_CYAN}{COLOR\_CYAN}}
+{\footnotesize\ttfamily const string COLOR\+\_\+\+CYAN = \char`\"{}\textbackslash{}033\mbox{[}36m\char`\"{}}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a175b558de7fb4c3f5ffcaef972dd70d2}\label{storage__engine_8cpp_a175b558de7fb4c3f5ffcaef972dd70d2}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!COLOR\_GREEN@{COLOR\_GREEN}}
+\index{COLOR\_GREEN@{COLOR\_GREEN}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{COLOR\_GREEN}{COLOR\_GREEN}}
+{\footnotesize\ttfamily const string COLOR\+\_\+\+GREEN = \char`\"{}\textbackslash{}033\mbox{[}32m\char`\"{}}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a6263e9bcfcc5f86d6d7429933c896390}\label{storage__engine_8cpp_a6263e9bcfcc5f86d6d7429933c896390}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!COLOR\_RED@{COLOR\_RED}}
+\index{COLOR\_RED@{COLOR\_RED}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{COLOR\_RED}{COLOR\_RED}}
+{\footnotesize\ttfamily const string COLOR\+\_\+\+RED = \char`\"{}\textbackslash{}033\mbox{[}31m\char`\"{}}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a189e7e6af22a24a155c20464a40bf60e}\label{storage__engine_8cpp_a189e7e6af22a24a155c20464a40bf60e}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!COLOR\_RESET@{COLOR\_RESET}}
+\index{COLOR\_RESET@{COLOR\_RESET}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{COLOR\_RESET}{COLOR\_RESET}}
+{\footnotesize\ttfamily const string COLOR\+\_\+\+RESET = \char`\"{}\textbackslash{}033\mbox{[}0m\char`\"{}}
+
+\mbox{\Hypertarget{storage__engine_8cpp_ad73e9d7464bd2cfc737a6b4567b2cb68}\label{storage__engine_8cpp_ad73e9d7464bd2cfc737a6b4567b2cb68}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!COLOR\_YELLOW@{COLOR\_YELLOW}}
+\index{COLOR\_YELLOW@{COLOR\_YELLOW}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{COLOR\_YELLOW}{COLOR\_YELLOW}}
+{\footnotesize\ttfamily const string COLOR\+\_\+\+YELLOW = \char`\"{}\textbackslash{}033\mbox{[}33m\char`\"{}}
+
+\mbox{\Hypertarget{storage__engine_8cpp_af1f449cc09f8d36befcce07bc38c29c0}\label{storage__engine_8cpp_af1f449cc09f8d36befcce07bc38c29c0}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!running@{running}}
+\index{running@{running}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily volatile int running = 1}
+
+\mbox{\Hypertarget{storage__engine_8cpp_a3e15cc597a247a7600b92404d08940e8}\label{storage__engine_8cpp_a3e15cc597a247a7600b92404d08940e8}} 
+\index{storage\_engine.cpp@{storage\_engine.cpp}!stop@{stop}}
+\index{stop@{stop}!storage\_engine.cpp@{storage\_engine.cpp}}
+\doxysubsubsection{\texorpdfstring{stop}{stop}}
+{\footnotesize\ttfamily volatile sig\+\_\+atomic\+\_\+t stop = 0}
+

@@ -1,0 +1,71 @@
+\hypertarget{classLRUCache}{}\doxysection{LRUCache$<$ K, V $>$ Class Template Reference}
+\label{classLRUCache}\index{LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}}
+
+
+Description\+: Implements a Least Recently Used (LRU) cache. Items that have not been accessed recently are evicted when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Uses a doubly linked list (lru\+List) and an unordered map (cache) for efficient access and eviction.~\newline
+ Supports operations like get, put, and remove.~\newline
+.  
+
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLRUCache_a5edb18dee5ac59785b2491357819f2cf}{LRUCache}} (int cap)
+\item 
+bool \mbox{\hyperlink{classLRUCache_a2882cc8116f5cb542561aa84bfb78df0}{get}} (const K \&key, V \&value)
+\item 
+void \mbox{\hyperlink{classLRUCache_a7b9212e727fe369b3b7fe5903f4fbee2}{put}} (const K \&key, const V \&value)
+\item 
+void \mbox{\hyperlink{classLRUCache_ab3d704588874bce6c9c81a0fcc7d839a}{remove}} (const K \&key)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename K, typename V$>$\newline
+class LRUCache$<$ K, V $>$}
+
+Description\+: Implements a Least Recently Used (LRU) cache. Items that have not been accessed recently are evicted when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Uses a doubly linked list (lru\+List) and an unordered map (cache) for efficient access and eviction.~\newline
+ Supports operations like get, put, and remove.~\newline
+. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classLRUCache_a5edb18dee5ac59785b2491357819f2cf}\label{classLRUCache_a5edb18dee5ac59785b2491357819f2cf}} 
+\index{LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}!LRUCache@{LRUCache}}
+\index{LRUCache@{LRUCache}!LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{LRUCache()}{LRUCache()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+\mbox{\hyperlink{classLRUCache}{LRUCache}}$<$ K, V $>$\+::\mbox{\hyperlink{classLRUCache}{LRUCache}} (\begin{DoxyParamCaption}\item[{int}]{cap }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classLRUCache_a2882cc8116f5cb542561aa84bfb78df0}\label{classLRUCache_a2882cc8116f5cb542561aa84bfb78df0}} 
+\index{LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}!get@{get}}
+\index{get@{get}!LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+bool \mbox{\hyperlink{classLRUCache}{LRUCache}}$<$ K, V $>$\+::get (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classLRUCache_a7b9212e727fe369b3b7fe5903f4fbee2}\label{classLRUCache_a7b9212e727fe369b3b7fe5903f4fbee2}} 
+\index{LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}!put@{put}}
+\index{put@{put}!LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{put()}{put()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classLRUCache}{LRUCache}}$<$ K, V $>$\+::put (\begin{DoxyParamCaption}\item[{const K \&}]{key,  }\item[{const V \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classLRUCache_ab3d704588874bce6c9c81a0fcc7d839a}\label{classLRUCache_ab3d704588874bce6c9c81a0fcc7d839a}} 
+\index{LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}!remove@{remove}}
+\index{remove@{remove}!LRUCache$<$ K, V $>$@{LRUCache$<$ K, V $>$}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily template$<$typename K , typename V $>$ \\
+void \mbox{\hyperlink{classLRUCache}{LRUCache}}$<$ K, V $>$\+::remove (\begin{DoxyParamCaption}\item[{const K \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/a/src/\+Storage/\mbox{\hyperlink{storage__engine_8cpp}{storage\+\_\+engine.\+cpp}}\end{DoxyCompactItemize}

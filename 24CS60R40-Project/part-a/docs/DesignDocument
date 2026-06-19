@@ -1,0 +1,140 @@
+Design Document for BlinkDB Storage Engine
+
+---
+
+1. Introduction
+BlinkDB is a high-performance storage engine that integrates multiple caching strategies with a B-Tree data structure for persistent storage. It offers efficient data management and includes a Redis-like server interface for handling commands such as `SET`, `GET`, and `DEL`. The system is designed to handle large-scale workloads while providing support for various data formats (CSV, JSON, binary).
+
+
+2. System Architecture
+
+2.1 Core Components
+ 1. **Caching Subsystem**:
+   - **LFUCache**: Least Frequently Used caching strategy.
+   - **LRUCache**: Least Recently Used caching strategy.
+   - **ARCCache**: Adaptive Replacement Cache balancing recency and frequency-based eviction.
+   - **TTLCache**: Time-To-Live cache with expiration support.
+   - **RandomReplacementCache**: Random eviction policy.
+
+ 2. **Persistent Storage**:
+   - Implements a generic B-Tree data structure for efficient insertion, deletion, search, and traversal operations.
+   - Supports persistence in binary, CSV, and JSON formats.
+
+ 3. **Redis-Like Server Interface**:
+   - Epoll-based event handling for high-performance command processing.
+   - RESP (Redis Serialization Protocol)-compatible responses.
+
+ 4. **Workload Generation**:
+   - Generates synthetic workloads for testing with unique key-value pairs.
+
+
+
+3. Features
+
+3.1 Multi-Level Caching
+The storage engine utilizes five levels of caching:
+- **L1 Cache (ARC)**: Balances between recency and frequency-based eviction.
+- **L2 Cache (LRU)**: Evicts least recently used items.
+- **L3 Cache (LFU)**: Evicts least frequently used items.
+- **L4 Cache (TTL)**: Automatically removes expired entries.
+- **L5 Cache (Random Replacement)**: Randomly evicts items when capacity is exceeded.
+
+3.2 Persistent B-Tree
+The B-Tree is a self-balancing tree that supports:
+- Efficient insertion, deletion, and search operations in $$O(\log n)$$.
+- Batch loading of data for large datasets.
+- Serialization/deserialization in binary, CSV, and JSON formats.
+
+3.3 Redis-Like Server
+The server provides a TCP/IP interface supporting commands:
+- `SET  `: Inserts or updates a key-value pair.
+- `GET `: Retrieves the value associated with a key.
+- `DEL `: Deletes a key-value pair from storage.
+- `PING`: Health check command.
+- `CONFIG GET *`: Retrieves server configuration details.
+
+3.4 Backup and Restore
+The system supports automatic backups in CSV format and can restore the latest backup file.
+
+
+
+4. Key Classes
+
+| Class Name                 | Description                                                                                   |
+|----------------------------|-----------------------------------------------------------------------------------------------|
+| **Btree**                  | Generic implementation of a B-tree with persistence support in binary, CSV, and JSON formats. |
+| **LFUCache**               | Implements Least Frequently Used (LFU) caching strategy.                                      |
+| **LRUCache**               | Implements Least Recently Used (LRU) caching strategy.                                        |
+| **ARCCache**               | Adaptive Replacement Cache balancing recency and frequency-based eviction strategies.         |
+| **TTLCache**               | Time-To-Live cache where items expire after a specific duration.                              |
+| **RandomReplacementCache** | Cache with random item eviction when capacity is exceeded.                                    |
+| **StorageEngine**          | Combines caching strategies with persistent B-tree storage for efficient data management.     |
+
+---
+
+5. Persistence Methods
+
+5.1 Save Operations
+The system supports saving the B-tree to files in various formats:
+1. `saveToBinaryFile(const string &filename)`:
+   - Saves the tree in compact binary format for efficient storage.
+2. `saveToCSV(const string &filename)`:
+   - Saves the tree as comma-separated values for human readability.
+3. `saveToJSON(const string &filename)`:
+   - Saves the tree as structured JSON objects for web interoperability.
+
+5.2 Load Operations
+The system can load the B-tree from files in various formats:
+1. `loadFromBinaryFile(const string &filename)`:
+   - Loads the tree from binary files.
+2. `loadFromCSV(const string &filename)`:
+   - Loads the tree from CSV files by parsing key-value pairs.
+3. `loadFromJSON(const string &filename)`:
+   - Loads the tree from JSON files by extracting key-value pairs.
+
+5.3 Batch Loading
+`loadFileInBatches(const string &filename, const int BATCH_SIZE)`:
+Loads input files in batches to optimize memory usage during large-scale data ingestion.
+
+
+
+6. Workload Generation
+The workload generator creates synthetic datasets to test system performance:
+1. Generates 1000 unique key-value pairs saved to an input file (`input.txt`).
+2. Supports operations like `SET`, `GET`, and `DEL`.
+
+
+
+7. Redis-Like Server Design
+
+7.1 Event Handling
+The server uses epoll for efficient event-driven I/O handling:
+- Accepts new client connections asynchronously.
+- Processes commands using RESP-compatible parsing logic.
+
+7.2 Command Processing
+Commands are parsed into tokens using RESP format and processed by the storage engine:
+1. `SET`: Stores key-value pairs in the B-tree and caches them across all levels.
+2. `GET`: Retrieves values from caches or falls back to the B-tree if not cached.
+3. `DEL`: Removes entries from caches and deletes them from the B-tree.
+
+
+8. Backup System
+The backup system periodically saves the current state of the B-tree in CSV format to ensure data safety during failures.
+
+
+
+9. Challenges Addressed
+1. Efficient multi-level caching to reduce access latency for frequently used keys.
+2. Scalable persistent storage using a self-balancing B-tree structure.
+3. High-performance server design leveraging epoll-based event handling.
+
+
+
+10. Future Enhancements
+1. Add support for more advanced caching strategies like LFUDA (Least Frequently Used with Dynamic Aging).
+2. Implement distributed backups across multiple nodes for fault tolerance.
+3. Enhance workload generation to simulate real-world scenarios like cache thrashing or burst traffic.
+
+
+This design document provides an overview of BlinkDB's architecture, features, components, and implementation details based on the uploaded files (`btree.h`, `btree.cpp`, `persistent.cpp`, etc.). It serves as a reference for developers working on or extending BlinkDB functionality while ensuring clarity in its design principles and operational workflow.

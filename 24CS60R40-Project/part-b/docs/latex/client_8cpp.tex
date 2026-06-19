@@ -1,0 +1,113 @@
+\hypertarget{client_8cpp}{}\doxysection{/home/vijay/\+Documents/\+Design\+Lab/\+Project/part-\/b/client.cpp File Reference}
+\label{client_8cpp}\index{/home/vijay/Documents/DesignLab/Project/part-\/b/client.cpp@{/home/vijay/Documents/DesignLab/Project/part-\/b/client.cpp}}
+
+
+A Redis-\/like client implementation with terminal interface.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$boost/asio.\+hpp$>$}\newline
+{\ttfamily \#include $<$readline/readline.\+h$>$}\newline
+{\ttfamily \#include $<$readline/history.\+h$>$}\newline
+{\ttfamily \#include $<$csignal$>$}\newline
+Include dependency graph for client.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{client_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{client_8cpp_a28d06fc286f28044ed3380969700ff3f}\label{client_8cpp_a28d06fc286f28044ed3380969700ff3f}} 
+\#define {\bfseries SERVER\+\_\+\+IP}~\char`\"{}127.\+0.\+0.\+1\char`\"{}
+\item 
+\mbox{\Hypertarget{client_8cpp_ac42367fe5c999ec6650de83e9d72fe8c}\label{client_8cpp_ac42367fe5c999ec6650de83e9d72fe8c}} 
+\#define {\bfseries SERVER\+\_\+\+PORT}~8080
+\item 
+\mbox{\Hypertarget{client_8cpp_a6821bafc3c88dfb2e433a095df9940c6}\label{client_8cpp_a6821bafc3c88dfb2e433a095df9940c6}} 
+\#define {\bfseries BUF\+\_\+\+SIZE}~1024
+\item 
+\mbox{\Hypertarget{client_8cpp_ad86358bf19927183dd7b4ae215a29731}\label{client_8cpp_ad86358bf19927183dd7b4ae215a29731}} 
+\#define {\bfseries COLOR\+\_\+\+RED}~\char`\"{}\textbackslash{}033\mbox{[}31m\char`\"{}
+\item 
+\mbox{\Hypertarget{client_8cpp_afc9149f5de51bd9ac4f5ebbfa153f018}\label{client_8cpp_afc9149f5de51bd9ac4f5ebbfa153f018}} 
+\#define {\bfseries COLOR\+\_\+\+GREEN}~\char`\"{}\textbackslash{}033\mbox{[}32m\char`\"{}
+\item 
+\mbox{\Hypertarget{client_8cpp_a4534b577b74a58b0f4b7be027af664e0}\label{client_8cpp_a4534b577b74a58b0f4b7be027af664e0}} 
+\#define {\bfseries COLOR\+\_\+\+YELLOW}~\char`\"{}\textbackslash{}033\mbox{[}33m\char`\"{}
+\item 
+\mbox{\Hypertarget{client_8cpp_a23c70d699a5a775bc2e1ebeb8603f630}\label{client_8cpp_a23c70d699a5a775bc2e1ebeb8603f630}} 
+\#define {\bfseries COLOR\+\_\+\+BLUE}~\char`\"{}\textbackslash{}033\mbox{[}34m\char`\"{}
+\item 
+\mbox{\Hypertarget{client_8cpp_a17f760256046df23dd0ab46602f04d02}\label{client_8cpp_a17f760256046df23dd0ab46602f04d02}} 
+\#define {\bfseries COLOR\+\_\+\+RESET}~\char`\"{}\textbackslash{}033\mbox{[}0m\char`\"{}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{client_8cpp_a8ee3282bc313e547dbbb8d4f4010db61}\label{client_8cpp_a8ee3282bc313e547dbbb8d4f4010db61}} 
+void {\bfseries signal\+Handler} (int signum)
+\item 
+string \mbox{\hyperlink{client_8cpp_a9a84b148d7a16af21223e5c9162dee5d}{sanitize\+Response}} (const string \&response)
+\begin{DoxyCompactList}\small\item\em Sanitizes server responses by removing non-\/printable characters. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{client_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Main client entry point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{client_8cpp_a3e15cc597a247a7600b92404d08940e8}\label{client_8cpp_a3e15cc597a247a7600b92404d08940e8}} 
+volatile sig\+\_\+atomic\+\_\+t {\bfseries stop} = 0
+\item 
+\mbox{\Hypertarget{client_8cpp_af16fa07d031f7e3c7ed50d990cefbe38}\label{client_8cpp_af16fa07d031f7e3c7ed50d990cefbe38}} 
+tcp\+::socket $\ast$ {\bfseries global\+\_\+socket} = nullptr
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A Redis-\/like client implementation with terminal interface. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{client_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{client_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}} 
+\index{client.cpp@{client.cpp}!main@{main}}
+\index{main@{main}!client.cpp@{client.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Main client entry point. 
+
+Handles\+:
+\begin{DoxyItemize}
+\item Signal handler registration
+\item Network connection setup
+\item Command input loop
+\item Server communication \begin{DoxyNote}{Note}
+Uses Boost.\+Asio for networking and GNU Readline for input handling 
+\end{DoxyNote}
+
+\end{DoxyItemize}\mbox{\Hypertarget{client_8cpp_a9a84b148d7a16af21223e5c9162dee5d}\label{client_8cpp_a9a84b148d7a16af21223e5c9162dee5d}} 
+\index{client.cpp@{client.cpp}!sanitizeResponse@{sanitizeResponse}}
+\index{sanitizeResponse@{sanitizeResponse}!client.cpp@{client.cpp}}
+\doxysubsubsection{\texorpdfstring{sanitizeResponse()}{sanitizeResponse()}}
+{\footnotesize\ttfamily string sanitize\+Response (\begin{DoxyParamCaption}\item[{const string \&}]{response }\end{DoxyParamCaption})}
+
+
+
+Sanitizes server responses by removing non-\/printable characters. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em response} & Raw server response string \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Sanitized string containing only printable ASCII characters 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Filters characters between ASCII 32-\/126 (printable range) 
+\end{DoxyNote}

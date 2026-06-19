@@ -1,0 +1,103 @@
+\doxysection{Class List}
+Here are the classes, structs, unions and interfaces with brief descriptions\+:\begin{DoxyCompactList}
+\item\contentsline{section}{\mbox{\hyperlink{classARCCache}{ARCCache$<$ K, V $>$}} \\*Description\+: Implements an Adaptive Replacement Cache (ARC). ARC dynamically adjusts between recency-\/based and frequency-\/based caching to optimize performance.~\newline
+ Key Features\+:~\newline
+ Maintains multiple lists (T1, B1, T2, B2) to manage recency and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+ Dynamically adjusts cache partitioning using parameter p.~\newline
+}{\pageref{classARCCache}}{}
+\item\contentsline{section}{\mbox{\hyperlink{classBtree}{Btree$<$ T $>$}} \\*The \mbox{\hyperlink{classBtree}{Btree}} class is a generic implementation of a B-\/\+Tree data structure in C++. A B-\/\+Tree is a self-\/balancing tree that maintains sorted data and allows efficient searches, sequential access, insertions, and deletions in logarithmic time. It is widely used in databases and file systems. ~\newline
+ Key Features ~\newline
+ ~\newline
+ Template-\/\+Based Design\+:~\newline
+ The class is templated to work with any data type, enabling flexibility to store integers, strings, or custom objects. A \mbox{\hyperlink{structKeyExtractor}{Key\+Extractor}} is used to extract keys from objects (e.\+g., pairs). Node Structure\+: ~\newline
+ Each node contains\+: ~\newline
+ An array of keys (keys). ~\newline
+ An array of child pointers (C). ~\newline
+ Metadata like the number of keys (n), minimum degree (t), and whether the node is a leaf (leaf). ~\newline
+ Operations Supported\+: ~\newline
+ Insertion\+: Adds new elements while maintaining the B-\/\+Tree properties. ~\newline
+ Deletion\+: Removes elements and rebalances the tree if necessary. ~\newline
+ Search\+: Finds elements efficiently using binary search within nodes. ~\newline
+ Traversal\+: Prints all elements in sorted order. ~\newline
+ ~\newline
+ Persistence Support\+: ~\newline
+ Save and load the tree from files in binary, CSV, or JSON formats. ~\newline
+ Batch loading from files for efficient data insertion. ~\newline
+ Public Methods ~\newline
+ ~\newline
+ \mbox{\hyperlink{classBtree_a3c14e2ebcaade2172246584bceeebb58}{insert(\+T k)}}\+: ~\newline
+ Inserts a key k into the B-\/\+Tree. Handles cases where the root is full by splitting it and increasing the tree height. ~\newline
+ \mbox{\hyperlink{classBtree_a3bb3894772d0807aa1ed4802b583dac6}{remove(\+T k)}}\+: ~\newline
+ Removes a key k from the B-\/\+Tree. Handles complex cases like removing from internal nodes by replacing with a predecessor or successor. ~\newline
+ \mbox{\hyperlink{classBtree_a963eb4b1f3a3a347c8e4b665919d4f55}{search(\+T k)}}\+: ~\newline
+ Searches for a key k in the tree and returns it if found; otherwise, returns a default value. ~\newline
+ \mbox{\hyperlink{classBtree_a81a650fc849aded163ed2d707c13f4cd}{traverse()}}\+: ~\newline
+ ~\newline
+ Traverses the entire tree and prints all keys in sorted order. ~\newline
+ ~\newline
+ Persistence Methods\+: ~\newline
+ \mbox{\hyperlink{classBtree_a389a11e7765ba0a1c85ba6f8f9609bf9}{save\+To\+Binary\+File(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ad41f2cea0178ebefb650ddf371872477}{load\+From\+Binary\+File(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ace688ef37b5fe5308e334af31c7ded56}{save\+To\+CSV(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ad0eb906b43392fd1b55751b54e8e759e}{load\+From\+CSV(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_a66f708fd34093b221ea4c19b3ea88b37}{save\+To\+JSON(const string \&filename)}} ~\newline
+ \mbox{\hyperlink{classBtree_ae4d51ba88a0d8735fbcc6c5932541ec4}{load\+From\+JSON(const string \&filename)}} ~\newline
+ ~\newline
+ Batch Loading\+: ~\newline
+ \mbox{\hyperlink{classBtree_a4a626d23e6747b1edb22c2148361daa6}{load\+File\+In\+Batches(const string \&filename, const int BATCH\+\_\+\+SIZE)}}\+: Efficiently loads large datasets into the B-\/\+Tree. ~\newline
+ Private Methods ~\newline
+ Node Management\+: ~\newline
+ split\+\_\+child(int i, node $\ast$\&y, node $\ast$\&x)\+: Splits a full child node. ~\newline
+ insert\+\_\+not\+\_\+full(\+T k, node $\ast$\&x)\+: Inserts into a non-\/full node. ~\newline
+ ~\newline
+ Deletion Helpers\+: ~\newline
+ remove\+From\+Leaf(int idx, node $\ast$\&root)\+: Removes a key from a leaf node. ~\newline
+ ~\newline
+ remove\+From\+Non\+Leaf(int idx, node $\ast$\&root)\+: Removes a key from an internal node. ~\newline
+ get\+Pred(int idx, node $\ast$\&root)\+: Gets the predecessor of a key. ~\newline
+ get\+Succ(int idx, node $\ast$\&root)\+: Gets the successor of a key. ~\newline
+ merge(int idx, node $\ast$\&root)\+: Merges two child nodes. ~\newline
+ Borrowing keys from siblings (borrow\+From\+Prev, borrow\+From\+Next) and filling underflow nodes (fill). ~\newline
+ Persistence Helpers\+: ~\newline
+ Functions to save/load nodes in different formats (binary, CSV, JSON). ~\newline
+ Key Data Members ~\newline
+ Root Node (node $\ast$root)\+: ~\newline
+ The starting point of the B-\/\+Tree. ~\newline
+ Minimum Degree (int t)\+: ~\newline
+ Determines the range of keys each node can hold. ~\newline
+ Key Extractor (Key\+Extractor$<$\+T$>$ key\+Extractor)\+: ~\newline
+ Used to extract keys for comparison (useful for custom data types like pairs). ~\newline
+}{\pageref{classBtree}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structKeyExtractor}{Key\+Extractor$<$ T $>$}} }{\pageref{structKeyExtractor}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structKeyExtractor_3_01std_1_1pair_3_01K_00_01V_01_4_01_4}{Key\+Extractor$<$ std\+::pair$<$ K, V $>$ $>$}} }{\pageref{structKeyExtractor_3_01std_1_1pair_3_01K_00_01V_01_4_01_4}}{}
+\item\contentsline{section}{\mbox{\hyperlink{classLFUCache}{LFUCache$<$ K, V $>$}} \\*Description\+: Implements a Least Frequently Used (LFU) cache. This cache evicts items that are accessed least frequently when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Maintains a frequency map for tracking access frequencies.~\newline
+ Uses a Node structure to store key, value, and frequency.~\newline
+ Supports operations like get, put, and remove.~\newline
+}{\pageref{classLFUCache}}{}
+\item\contentsline{section}{\mbox{\hyperlink{classLRUCache}{LRUCache$<$ K, V $>$}} \\*Description\+: Implements a Least Recently Used (LRU) cache. Items that have not been accessed recently are evicted when the capacity is exceeded.~\newline
+ Key Features\+:~\newline
+ Uses a doubly linked list (lru\+List) and an unordered map (cache) for efficient access and eviction.~\newline
+ Supports operations like get, put, and remove.~\newline
+}{\pageref{classLRUCache}}{}
+\item\contentsline{section}{\mbox{\hyperlink{classRandomReplacementCache}{Random\+Replacement\+Cache$<$ K, V $>$}} \\*Description\+: Implements a cache with random replacement policy. When the cache exceeds its capacity, it randomly evicts an item.~\newline
+ Key Features\+:~\newline
+ Uses an unordered map (cache) for storage.~\newline
+ Supports operations like get, put, and remove~\newline
+}{\pageref{classRandomReplacementCache}}{}
+\item\contentsline{section}{\mbox{\hyperlink{classStorageEngine}{Storage\+Engine$<$ K, V $>$}} \\*Description\+: A comprehensive storage engine that integrates multiple caching strategies (ARC, LRU, LFU, TTL, Random Replacement) with a B-\/tree for persistent storage.~\newline
+ Key Features\+:~\newline
+ Provides multi-\/level caching (l1\+Cache to l5\+Cache). Uses a B-\/tree for persistent data management.~\newline
+ Supports operations like set, get, and del.~\newline
+ Includes utility functions for saving/loading data in various formats (CSV, JSON, binary).~\newline
+ Offers workload generation and backup functionalities.~\newline
+}{\pageref{classStorageEngine}}{}
+\item\contentsline{section}{\mbox{\hyperlink{classTTLCache}{TTLCache$<$ K, V $>$}} \\*Description\+: Implements a Time-\/\+To-\/\+Live (TTL) cache. Each item has an expiration time, after which it is invalidated.~\newline
+ Key Features\+:~\newline
+ Uses a Cache\+Entry structure to store value and expiration time.~\newline
+ Automatically removes expired entries during access.~\newline
+ Supports operations like get, put, and remove.~\newline
+}{\pageref{classTTLCache}}{}
+\end{DoxyCompactList}
